@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Siber Güvenlik Eğitimi</title>
+    <style>
+        /* CSS Custom Properties - Tema Değişkenleri */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent-primary: #3182ce;
+            --accent-hover: #2c5aa0;
+            --success: #38a169;
+            --error: #e53e3e;
+            --warning: #d69e2e;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a202c;
+            --bg-secondary: #2d3748;
+            --bg-tertiary: #4a5568;
+            --text-primary: #f7fafc;
+            --text-secondary: #e2e8f0;
+            --text-muted: #a0aec0;
+            --accent-primary: #63b3ed;
+            --accent-hover: #4299e1;
+            --success: #68d391;
+            --error: #fc8181;
+            --warning: #f6e05e;
+            --border: #4a5568;
+        }
+
+        /* Reset ve Base Stiller */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            max-width: calc(100vw - 280px);
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        /* Mobil Responsive */
+        @media (max-width: 1023px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 1000;
+                transform: translateX(-100%);
+                box-shadow: var(--shadow-lg);
+                width: 85vw;
+                max-width: 320px;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                max-width: 100vw;
+                padding: 0.75rem;
+                margin-top: 0;
+            }
+
+            .mobile-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                padding: 1rem 0.5rem;
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 0;
+                background-color: var(--bg-primary);
+                z-index: 100;
+            }
+
+            .mobile-header h1 {
+                font-size: 1.25rem;
+                margin: 0;
+            }
+
+            .hamburger {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: var(--text-primary);
+                padding: 0.75rem;
+                border-radius: 0.5rem;
+                min-height: 44px;
+                min-width: 44px;
+                touch-action: manipulation;
+            }
+
+            .hamburger:hover {
+                background-color: var(--bg-secondary);
+            }
+
+            /* Mobil için buton boyutları */
+            .btn {
+                min-height: 48px;
+                padding: 0.875rem 1.25rem;
+                font-size: 1rem;
+                touch-action: manipulation;
+            }
+
+            /* Mobil için form elemanları */
+            .option-button {
+                min-height: 48px;
+                padding: 1rem;
+                font-size: 1rem;
+                touch-action: manipulation;
+            }
+
+            /* Mobil için spacing ayarları */
+            .content-area {
+                max-width: 100%;
+            }
+
+            .module-content {
+                padding: 1.25rem;
+            }
+
+            .quiz-container {
+                padding: 1.25rem;
+            }
+
+            .question-card {
+                padding: 1.25rem;
+            }
+
+            /* Mobil için tema toggle */
+            .theme-toggle {
+                top: 0.75rem;
+                right: 0.75rem;
+                width: 44px;
+                height: 44px;
+            }
+
+            /* Mobil için başa dön butonu */
+            .back-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        /* Küçük mobil cihazlar için */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 0.5rem;
+            }
+
+            .mobile-header {
+                padding: 0.75rem 0.25rem;
+                margin-bottom: 1rem;
+            }
+
+            .mobile-header h1 {
+                font-size: 1.125rem;
+            }
+
+            .module-content {
+                padding: 1rem;
+            }
+
+            .quiz-container {
+                padding: 1rem;
+            }
+
+            .question-card {
+                padding: 1rem;
+            }
+
+            .learning-objectives {
+                padding: 1rem;
+            }
+
+            .table-of-contents {
+                padding: 1rem;
+            }
+
+            .progress-container {
+                padding: 1rem;
+            }
+
+            .btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.95rem;
+            }
+
+            .flex.gap-2 {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .flex.gap-2 .btn {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            h3 {
+                font-size: 1.125rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-header {
+                display: none;
+            }
+
+            .hamburger {
+                display: none;
+            }
+        }
+
+        /* Sidebar Overlay */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Başlıklar */
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        /* Paragraflar */
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Listeler */
+        ul, ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Butonlar */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            min-height: 44px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .btn:focus {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-error {
+            background-color: var(--error);
+            color: white;
+        }
+
+        /* Tema Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1001;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* İlerleme Çubuğu */
+        .progress-container {
+            background-color: var(--bg-secondary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background-color: var(--bg-tertiary);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--success);
+            transition: width 0.3s ease;
+            border-radius: 6px;
+        }
+
+        /* Modül Listesi */
+        .module-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .module-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .module-link {
+            display: block;
+            padding: 1rem;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 44px;
+        }
+
+        .module-link:hover {
+            background-color: var(--bg-tertiary);
+            box-shadow: var(--shadow);
+        }
+
+        .module-link:focus {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .module-link.completed {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .module-link.active {
+            background-color: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+        }
+
+        .module-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .module-status {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        /* İçerik Alanı */
+        .content-area {
+            max-width: 800px;
+        }
+
+        .module-content {
+            background-color: var(--bg-secondary);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .learning-objectives {
+            background-color: var(--bg-primary);
+            border-left: 4px solid var(--accent-primary);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        .learning-objectives h4 {
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Quiz Stiller */
+        .quiz-container {
+            background-color: var(--bg-secondary);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .question-card {
+            background-color: var(--bg-primary);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .question-number {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .option-button {
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            color: var(--text-primary);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 48px;
+            line-height: 1.4;
+        }
+
+        .option-button:hover {
+            border-color: var(--accent-primary);
+            background-color: var(--bg-tertiary);
+        }
+
+        .option-button:focus {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .option-button.selected {
+            border-color: var(--accent-primary);
+            background-color: var(--accent-primary);
+            color: white;
+        }
+
+        .option-button.correct {
+            border-color: var(--success);
+            background-color: var(--success);
+            color: white;
+        }
+
+        .option-button.incorrect {
+            border-color: var(--error);
+            background-color: var(--error);
+            color: white;
+        }
+
+        /* Açıklama */
+        .explanation {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: var(--bg-tertiary);
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .explanation-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Quiz Sonuç */
+        .quiz-results {
+            background-color: var(--bg-primary);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .score-display.excellent {
+            color: var(--success);
+        }
+
+        .score-display.good {
+            color: var(--warning);
+        }
+
+        .score-display.needs-improvement {
+            color: var(--error);
+        }
+
+        /* İçindekiler */
+        .table-of-contents {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc-link {
+            color: var(--accent-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .toc-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Başa Dön Butonu */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Input ve Form Elemanları */
+        input[type="checkbox"] {
+            min-width: 18px;
+            min-height: 18px;
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        label {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Quiz Kontrolleri */
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .explanation-toggle {
+            order: 1;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            gap: 0.75rem;
+            order: 2;
+        }
+
+        @media (max-width: 640px) {
+            .quiz-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .explanation-toggle {
+                order: 1;
+                justify-content: center;
+                padding: 0.75rem;
+                background-color: var(--bg-tertiary);
+                border-radius: 0.5rem;
+            }
+
+            .quiz-navigation {
+                order: 2;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .quiz-navigation .btn {
+                width: 100%;
+            }
+        }
+
+        /* Yardımcı Sınıflar */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .gap-2 {
+            gap: 1rem;
+        }
+
+        /* Animasyonlar */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Erişilebilirlik */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Yüksek Kontrast Modu */
+        @media (prefers-contrast: high) {
+            :root {
+                --border: #000000;
+                --shadow: 0 0 0 1px #000000;
+            }
+
+            [data-theme="dark"] {
+                --border: #ffffff;
+                --shadow: 0 0 0 1px #ffffff;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="flex justify-between items-center mb-4">
+                <h2>Siber Güvenlik</h2>
+                <button class="hamburger" id="closeSidebar" style="display: none;">✕</button>
+            </div>
+            
+            <!-- İlerleme -->
+            <div class="progress-container">
+                <h4>İlerleme Durumu</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <p class="text-center" id="progressText">0/8 Modül Tamamlandı</p>
+            </div>
+
+            <!-- Modül Listesi -->
+            <ul class="module-list" id="moduleList">
+                <!-- Modüller JavaScript ile doldurulacak -->
+            </ul>
+        </nav>
+
+        <!-- Sidebar Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Ana İçerik -->
+        <main class="main-content">
+            <!-- Mobil Header -->
+            <div class="mobile-header">
+                <button class="hamburger" id="openSidebar">☰</button>
+                <h1>Siber Güvenlik Eğitimi</h1>
+                <div></div>
+            </div>
+
+            <!-- İçerik Alanı -->
+            <div class="content-area" id="contentArea">
+                <!-- İçerik JavaScript ile doldurulacak -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Tema Toggle -->
+    <button class="theme-toggle" id="themeToggle" title="Tema Değiştir">🌙</button>
+
+    <!-- Başa Dön Butonu -->
+    <button class="back-to-top" id="backToTop" title="Başa Dön">↑</button>
+
+    <script>
+        // Bölüm: Veri Yapısı
+        const modulesData = {
+            'sifre-guvenligi': {
+                title: 'Şifre Güvenliği',
+                description: 'Güçlü şifreler oluşturma ve yönetme',
+                objectives: [
+                    'Güçlü şifre kriterleri öğrenme',
+                    'Şifre yöneticisi kullanımı',
+                    'İki faktörlü doğrulama kurma',
+                    'Şifre güvenlik açıklarını tanıma'
+                ],
+                content: [
+                    {
+                        title: 'Şifre Güvenliğinin Önemi',
+                        text: 'Dijital çağda şifreler, dijital kimliğimizin anahtarlarıdır. Zayıf şifreler, siber suçluların hesaplarımıza erişmesi için en kolay yoldur. Her yıl milyonlarca hesap, zayıf şifreler nedeniyle ele geçirilmektedir.'
+                    },
+                    {
+                        title: 'Güçlü Şifre Kriterleri',
+                        text: 'Güçlü bir şifre en az 12 karakter uzunluğunda olmalı, büyük-küçük harf, rakam ve özel karakterler içermelidir. Kişisel bilgiler (doğum tarihi, isim) kullanılmamalıdır.'
+                    },
+                    {
+                        title: 'Yaygın Şifre Hataları',
+                        text: 'En yaygın hatalar: aynı şifreyi her yerde kullanmak, basit şifreler seçmek (123456, password), kişisel bilgileri şifrede kullanmak ve şifreleri güvensiz yerlerde saklamaktır.'
+                    },
+                    {
+                        title: 'Şifre Yöneticileri',
+                        text: 'Şifre yöneticileri, her hesap için benzersiz ve güçlü şifreler oluşturur ve saklar. Sadece bir ana şifre hatırlamanız yeterlidir. Popüler seçenekler: Bitwarden, LastPass, 1Password.'
+                    },
+                    {
+                        title: 'İki Faktörlü Doğrulama (2FA)',
+                        text: '2FA, şifrenize ek olarak ikinci bir güvenlik katmanı ekler. SMS, authenticator uygulaması veya donanım anahtarı kullanabilirsiniz. Bu, hesabınızın güvenliğini %99.9 artırır.'
+                    },
+                    {
+                        title: 'Şifre Sızıntıları',
+                        text: 'Büyük şirketlerin veri sızıntıları sonucu milyonlarca şifre çalınmaktadır. HaveIBeenPwned gibi sitelerle şifrelerinizin sızdırılıp sızdırılmadığını kontrol edebilirsiniz.'
+                    },
+                    {
+                        title: 'Şifre Güncelleme Stratejisi',
+                        text: 'Kritik hesaplarınızın şifrelerini 3-6 ayda bir değiştirin. Şifre sızıntısı durumunda hemen değiştirin. Eski şifreleri tekrar kullanmayın.'
+                    },
+                    {
+                        title: 'Yapılacaklar Listesi',
+                        text: '• Tüm hesaplarınız için benzersiz şifreler kullanın\n• Şifre yöneticisi kurun\n• Önemli hesaplarda 2FA aktifleştirin\n• Şifrelerinizi düzenli kontrol edin\n• Şifre sızıntılarını takip edin'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'Güçlü bir şifre en az kaç karakter olmalıdır?',
+                        options: ['6 karakter', '8 karakter', '12 karakter', '16 karakter'],
+                        correct: 2,
+                        explanation: '12 karakter, günümüz standartlarında güçlü kabul edilen minimum uzunluktur. Daha uzun şifreler daha güvenlidir.'
+                    },
+                    {
+                        question: 'Aşağıdakilerden hangisi şifre güvenliği için en tehlikelidir?',
+                        options: ['Aynı şifreyi her yerde kullanmak', 'Şifreyi kağıda yazmak', 'Şifreyi unutmak', 'Şifreyi değiştirmek'],
+                        correct: 0,
+                        explanation: 'Aynı şifreyi her yerde kullanmak, bir hesap ele geçirildiğinde tüm hesaplarınızın risk altına girmesi anlamına gelir.'
+                    },
+                    {
+                        question: 'İki faktörlü doğrulama (2FA) hesap güvenliğini ne kadar artırır?',
+                        options: ['%50', '%75', '%90', '%99.9'],
+                        correct: 3,
+                        explanation: 'Microsoft verilerine göre 2FA, hesap ele geçirilme riskini %99.9 oranında azaltır.'
+                    },
+                    {
+                        question: 'Şifre yöneticisi kullanmanın en büyük avantajı nedir?',
+                        options: ['Ücretsiz olması', 'Her hesap için benzersiz şifre', 'Hızlı giriş', 'Şifre hatırlama'],
+                        correct: 1,
+                        explanation: 'Şifre yöneticisinin en büyük avantajı, her hesap için benzersiz ve güçlü şifreler oluşturmasıdır.'
+                    },
+                    {
+                        question: 'Hangi bilgi şifrede kesinlikle kullanılmamalıdır?',
+                        options: ['Rastgele kelimeler', 'Doğum tarihi', 'Özel karakterler', 'Rakamlar'],
+                        correct: 1,
+                        explanation: 'Doğum tarihi gibi kişisel bilgiler kolayca tahmin edilebilir ve şifrede kullanılmamalıdır.'
+                    },
+                    {
+                        question: 'Şifre sızıntısını kontrol etmek için hangi site kullanılır?',
+                        options: ['Google', 'HaveIBeenPwned', 'Facebook', 'Twitter'],
+                        correct: 1,
+                        explanation: 'HaveIBeenPwned, e-posta adresinizin veri sızıntılarında yer alıp almadığını kontrol eden güvenilir bir servistir.'
+                    },
+                    {
+                        question: 'Kritik hesapların şifreleri ne sıklıkla değiştirilmelidir?',
+                        options: ['Her ay', '3-6 ayda bir', 'Yılda bir', 'Hiç değiştirilmemeli'],
+                        correct: 1,
+                        explanation: '3-6 ayda bir şifre değiştirmek, güvenlik ve kullanılabilirlik arasında iyi bir dengedir.'
+                    },
+                    {
+                        question: 'En güvenli 2FA yöntemi hangisidir?',
+                        options: ['SMS', 'E-posta', 'Authenticator uygulaması', 'Donanım anahtarı'],
+                        correct: 3,
+                        explanation: 'Donanım anahtarları (FIDO2/WebAuthn), phishing saldırılarına karşı en güvenli 2FA yöntemidir.'
+                    }
+                ]
+            },
+            'phishing': {
+                title: 'Phishing (Oltalama)',
+                description: 'Oltalama saldırılarını tanıma ve korunma',
+                objectives: [
+                    'Phishing saldırılarını tanıma',
+                    'Şüpheli e-postaları belirleme',
+                    'Güvenli link kontrolü yapma',
+                    'Sosyal mühendislik tekniklerini anlama'
+                ],
+                content: [
+                    {
+                        title: 'Phishing Nedir?',
+                        text: 'Phishing, siber suçluların sahte e-posta, mesaj veya web siteleri kullanarak kişisel bilgilerinizi çalmaya çalıştığı bir saldırı türüdür. "Oltaya takılma" anlamına gelen bu terim, kurbanları tuzağa düşürme yöntemini ifade eder.'
+                    },
+                    {
+                        title: 'Phishing Türleri',
+                        text: 'E-posta phishing (en yaygın), SMS phishing (smishing), sesli arama phishing (vishing), sosyal medya phishing ve spear phishing (hedefli saldırılar) gibi çeşitli türleri vardır.'
+                    },
+                    {
+                        title: 'Phishing E-postalarının Özellikleri',
+                        text: 'Aciliyet hissi yaratır, kişisel bilgi ister, şüpheli linkler içerir, yazım hataları bulunur, gönderen adresi şüphelidir ve genellikle korku veya ödül vaadi kullanır.'
+                    },
+                    {
+                        title: 'Sahte Web Sitelerini Tanıma',
+                        text: 'URL\'yi dikkatli kontrol edin, SSL sertifikası olup olmadığına bakın, tasarım kalitesini değerlendirin, domain adresindeki yazım hatalarına dikkat edin ve resmi sitelerle karşılaştırın.'
+                    },
+                    {
+                        title: 'Sosyal Mühendislik Teknikleri',
+                        text: 'Saldırganlar güven kazanmak için otorite figürü taklit eder, aciliyet yaratır, yardım isteme bahanesi kullanır, kişisel bilgileri araştırarak güvenilir görünmeye çalışır.'
+                    },
+                    {
+                        title: 'Korunma Yöntemleri',
+                        text: 'Şüpheli linklere tıklamayın, kişisel bilgileri e-posta ile paylaşmayın, gönderen adresini doğrulayın, resmi kanalları kullanın ve güvenlik yazılımı kullanın.'
+                    },
+                    {
+                        title: 'Phishing Saldırısına Uğradıysanız',
+                        text: 'Hemen şifrelerinizi değiştirin, banka ve kredi kartı şirketinizi arayın, hesap hareketlerinizi kontrol edin, güvenlik yazılımı ile tarama yapın ve gerekirse yetkililere bildirin.'
+                    },
+                    {
+                        title: 'Yapılacaklar Listesi',
+                        text: '• E-postaları dikkatli okuyun\n• Linklerin üzerine gelerek gerçek adresini görün\n• Şüpheli e-postaları spam olarak işaretleyin\n• Güvenlik eğitimlerini takip edin\n• Anti-phishing araçları kullanın'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'Phishing saldırısının temel amacı nedir?',
+                        options: ['Virüs yaymak', 'Kişisel bilgi çalmak', 'Bilgisayarı yavaşlatmak', 'Reklam göstermek'],
+                        correct: 1,
+                        explanation: 'Phishing saldırılarının temel amacı, kullanıcıları kandırarak şifre, kredi kartı bilgisi gibi kişisel bilgileri çalmaktır.'
+                    },
+                    {
+                        question: 'Aşağıdakilerden hangisi phishing e-postasının tipik özelliğidir?',
+                        options: ['Kişiselleştirilmiş içerik', 'Aciliyet hissi', 'Mükemmel yazım', 'Resmi logo kullanımı'],
+                        correct: 1,
+                        explanation: 'Phishing e-postaları genellikle "hemen harekete geç" mesajları ile aciliyet hissi yaratarak kullanıcıları düşünmeden hareket etmeye iter.'
+                    },
+                    {
+                        question: 'Şüpheli bir linke tıklamadan önce ne yapmalısınız?',
+                        options: ['Hemen tıklamak', 'Linkin üzerine gelmek', 'E-postayı silmek', 'Arkadaşa sormak'],
+                        correct: 1,
+                        explanation: 'Linkin üzerine geldiğinizde (hover) gerçek URL adresini görebilir ve şüpheli olup olmadığını kontrol edebilirsiniz.'
+                    },
+                    {
+                        question: 'Spear phishing nedir?',
+                        options: ['Toplu e-posta gönderimi', 'Hedefli kişisel saldırı', 'SMS ile saldırı', 'Telefon ile saldırı'],
+                        correct: 1,
+                        explanation: 'Spear phishing, belirli kişi veya kuruluşları hedef alan, kişiselleştirilmiş ve daha sofistike phishing saldırılarıdır.'
+                    },
+                    {
+                        question: 'Vishing nedir?',
+                        options: ['Video ile saldırı', 'Sesli arama ile phishing', 'Virüs ile saldırı', 'VPN ile saldırı'],
+                        correct: 1,
+                        explanation: 'Vishing (Voice Phishing), telefon aramaları kullanılarak yapılan phishing saldırılarıdır.'
+                    },
+                    {
+                        question: 'Güvenli bir web sitesinin URL\'si nasıl başlar?',
+                        options: ['http://', 'https://', 'ftp://', 'www.'],
+                        correct: 1,
+                        explanation: 'HTTPS ile başlayan URL\'ler SSL/TLS şifrelemesi kullanır ve daha güvenlidir. Kilit simgesi de görünür.'
+                    },
+                    {
+                        question: 'Phishing saldırısına uğradığınızı fark ederseniz ilk yapmanız gereken nedir?',
+                        options: ['Bilgisayarı kapatmak', 'Şifreleri değiştirmek', 'E-postayı silmek', 'Hiçbir şey yapmamak'],
+                        correct: 1,
+                        explanation: 'İlk önce tüm önemli hesaplarınızın şifrelerini değiştirmelisiniz, özellikle saldırıda kullanılan bilgilerle ilgili olanları.'
+                    },
+                    {
+                        question: 'Hangi durumda bir e-posta phishing olabilir?',
+                        options: ['Tanıdık gönderenden geliyorsa', 'Kişisel bilgi istiyorsa', 'Resmi logo varsa', 'İyi yazılmışsa'],
+                        correct: 1,
+                        explanation: 'Meşru kuruluşlar e-posta ile şifre, kredi kartı bilgisi gibi hassas bilgileri asla istemez. Bu tür talepler phishing işaretidir.'
+                    }
+                ]
+            },
+            'sosyal-muhendislik': {
+                title: 'Sosyal Mühendislik',
+                description: 'İnsan psikolojisini kullanan saldırılar',
+                objectives: [
+                    'Sosyal mühendislik tekniklerini tanıma',
+                    'Manipülasyon yöntemlerini anlama',
+                    'Güven tuzaklarından korunma',
+                    'Bilgi güvenliği farkındalığı geliştirme'
+                ],
+                content: [
+                    {
+                        title: 'Sosyal Mühendislik Nedir?',
+                        text: 'Sosyal mühendislik, teknoloji yerine insan psikolojisini hedef alan saldırı türüdür. Saldırganlar, insanların güven, korku, merak gibi duygularını manipüle ederek bilgi çalmaya veya sisteme erişim sağlamaya çalışır.'
+                    },
+                    {
+                        title: 'Temel Psikolojik Prensipler',
+                        text: 'Otorite (yetkili kişi gibi davranma), sosyal kanıt (başkaları da yapıyor), karşılıklılık (iyilik karşılığında), tutarlılık (önceki davranışlarla uyumlu), beğenilme (sempati kazanma) ve kıtlık (sınırlı zaman/fırsat) prensipleri kullanılır.'
+                    },
+                    {
+                        title: 'Yaygın Sosyal Mühendislik Teknikleri',
+                        text: 'Pretexting (sahte senaryo), baiting (cazibeli tuzak), quid pro quo (karşılıklı yarar), tailgating (peşinden gitme), dumpster diving (çöp karıştırma) ve shoulder surfing (omuz üstünden bakma) teknikleri kullanılır.'
+                    },
+                    {
+                        title: 'Dijital Ortamda Sosyal Mühendislik',
+                        text: 'Sahte profiller, catfishing, sosyal medya bilgi toplama, online anketler, sahte yarışmalar ve clickbait içerikler dijital sosyal mühendislik örnekleridir.'
+                    },
+                    {
+                        title: 'İş Yerinde Sosyal Mühendislik',
+                        text: 'Sahte IT destek çağrıları, temizlik görevlisi kılığında binaya girme, sahte teslimat, acil durum bahanesi ve üst yönetim taklidi gibi yöntemler kullanılır.'
+                    },
+                    {
+                        title: 'Korunma Stratejileri',
+                        text: 'Bilgi paylaşımında dikkatli olun, kimlik doğrulama yapın, acil durumları sorgulayın, prosedürlere uyun, şüpheli durumları bildirin ve düzenli eğitim alın.'
+                    },
+                    {
+                        title: 'Farkındalık Geliştirme',
+                        text: 'Sosyal medya gizlilik ayarlarını kontrol edin, kişisel bilgileri sınırlı paylaşın, bilinmeyen kişilerden gelen talepleri sorgulayın ve güvenlik kültürü geliştirin.'
+                    },
+                    {
+                        title: 'Yapılacaklar Listesi',
+                        text: '• Bilinmeyen arayanları sorgulayın\n• Kişisel bilgileri koruyun\n• Sosyal medya paylaşımlarınızı sınırlayın\n• Şirket prosedürlerine uyun\n• Şüpheli durumları bildirin'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'Sosyal mühendisliğin temel hedefi nedir?',
+                        options: ['Bilgisayar virüsü yaymak', 'İnsan psikolojisini manipüle etmek', 'Ağ trafiğini yavaşlatmak', 'Donanım zarar vermek'],
+                        correct: 1,
+                        explanation: 'Sosyal mühendislik, teknoloji yerine insan faktörünü hedef alır ve psikolojik manipülasyon kullanır.'
+                    },
+                    {
+                        question: 'Pretexting nedir?',
+                        options: ['Metin mesajı gönderme', 'Sahte senaryo oluşturma', 'Ön izleme', 'Metin düzenleme'],
+                        correct: 1,
+                        explanation: 'Pretexting, saldırganın sahte bir kimlik veya senaryo oluşturarak kurbanın güvenini kazanmaya çalışmasıdır.'
+                    },
+                    {
+                        question: 'Tailgating saldırısı nedir?',
+                        options: ['Araç takibi', 'Yetkili kişinin peşinden güvenli alana girme', 'Kuyruk oluşturma', 'Arka plan kontrolü'],
+                        correct: 1,
+                        explanation: 'Tailgating, yetkili bir kişinin peşinden güvenli bir alana izinsiz girme tekniğidir.'
+                    },
+                    {
+                        question: 'Baiting saldırısında ne kullanılır?',
+                        options: ['Korku', 'Merak ve açgözlülük', 'Öfke', 'Üzüntü'],
+                        correct: 1,
+                        explanation: 'Baiting, kurbanın merakını ve açgözlülüğünü kullanarak (ücretsiz USB, müzik indirme vb.) tuzağa düşürür.'
+                    },
+                    {
+                        question: 'Shoulder surfing nedir?',
+                        options: ['Sörf yapma', 'Omuz üstünden şifre izleme', 'Omuz masajı', 'Spor aktivitesi'],
+                        correct: 1,
+                        explanation: 'Shoulder surfing, birinin omzu üstünden bakarak şifre, PIN kodu gibi gizli bilgileri öğrenme tekniğidir.'
+                    },
+                    {
+                        question: 'Sosyal mühendislik saldırısından korunmak için ne yapmalısınız?',
+                        options: ['Herkese güvenmek', 'Kimlik doğrulama yapmak', 'Hızlı karar vermek', 'Bilgi paylaşmaktan çekinmemek'],
+                        correct: 1,
+                        explanation: 'Bilinmeyen kişilerin kimliğini doğrulamak ve bilgi talep eden kişilerin gerçekten yetkili olup olmadığını kontrol etmek önemlidir.'
+                    },
+                    {
+                        question: 'Quid pro quo saldırısı nasıl çalışır?',
+                        options: ['Bedava hizmet karşılığında bilgi alma', 'Para karşılığı bilgi satma', 'Bilgi alışverişi', 'Hizmet satın alma'],
+                        correct: 0,
+                        explanation: 'Quid pro quo, "karşılıklı yarar" anlamında olup, saldırgan bir hizmet (teknik destek vb.) karşılığında bilgi almaya çalışır.'
+                    },
+                    {
+                        question: 'Sosyal medyada sosyal mühendislik saldırısından korunmak için ne yapmalısınız?',
+                        options: ['Herkesi arkadaş eklemek', 'Gizlilik ayarlarını kontrol etmek', 'Tüm bilgileri paylaşmak', 'Profili herkese açık tutmak'],
+                        correct: 1,
+                        explanation: 'Sosyal medya gizlilik ayarlarını düzenlemek ve kişisel bilgileri sınırlı paylaşmak sosyal mühendislik saldırılarından korunmanın temel yoludur.'
+                    }
+                ]
+            },
+            'malware': {
+                title: 'Kötü Amaçlı Yazılımlar (Malware)',
+                description: 'Virüs, trojan ve diğer zararlı yazılımlar',
+                objectives: [
+                    'Malware türlerini tanıma',
+                    'Enfeksiyon yollarını anlama',
+                    'Korunma yöntemlerini öğrenme',
+                    'Temizleme işlemlerini yapabilme'
+                ],
+                content: [
+                    {
+                        title: 'Malware Nedir?',
+                        text: 'Malware (Malicious Software), bilgisayar sistemlerine zarar vermek, bilgi çalmak veya yetkisiz erişim sağlamak amacıyla tasarlanmış kötü amaçlı yazılımların genel adıdır. Virüs, trojan, worm, spyware gibi türleri vardır.'
+                    },
+                    {
+                        title: 'Virüsler',
+                        text: 'Virüsler, kendilerini diğer dosyalara kopyalayarak yayılan malware türüdür. Çalışmak için bir host dosyaya ihtiyaç duyar ve genellikle sistem dosyalarını bozar, performansı düşürür veya veri kaybına neden olur.'
+                    },
+                    {
+                        title: 'Trojan (Truva Atı)',
+                        text: 'Trojanlar, yararlı yazılım gibi görünen ancak gizlice zararlı aktiviteler gerçekleştiren malware türüdür. Kendilerini kopyalamazlar ancak sistem kontrolünü ele geçirebilir, bilgi çalabilir veya backdoor oluşturabilir.'
+                    },
+                    {
+                        title: 'Wormlar',
+                        text: 'Wormlar, ağ üzerinden kendilerini kopyalayarak yayılan malware türüdür. Host dosyaya ihtiyaç duymaz ve otomatik olarak yayılır. Ağ trafiğini artırır ve sistem kaynaklarını tüketir.'
+                    },
+                    {
+                        title: 'Spyware ve Adware',
+                        text: 'Spyware kullanıcı aktivitelerini gizlice izler ve bilgi toplar. Adware istenmeyen reklamlar gösterir. İkisi de gizlilik ihlali yapar ve sistem performansını düşürür.'
+                    },
+                    {
+                        title: 'Ransomware',
+                        text: 'Ransomware, dosyaları şifreleyerek erişimi engeller ve fidye talep eder. Son yıllarda en tehlikeli malware türlerinden biri haline gelmiştir. Düzenli yedekleme en iyi korunma yöntemidir.'
+                    },
+                    {
+                        title: 'Enfeksiyon Yolları',
+                        text: 'E-posta ekleri, zararlı web siteleri, USB cihazlar, crackli yazılımlar, güvenlik açıkları, sosyal mühendislik ve peer-to-peer ağlar yaygın enfeksiyon yollarıdır.'
+                    },
+                    {
+                        title: 'Korunma ve Temizleme',
+                        text: 'Güncel antivirus kullanın, işletim sistemini güncelleyin, şüpheli dosyaları açmayın, düzenli yedekleme yapın, güvenlik duvarı kullanın ve şüpheli aktiviteleri izleyin.'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'Malware kelimesi neyin kısaltmasıdır?',
+                        options: ['Malicious Software', 'Malformed Software', 'Malfunction Software', 'Malicious System'],
+                        correct: 0,
+                        explanation: 'Malware, "Malicious Software" (Kötü Amaçlı Yazılım) kelimelerinin kısaltmasıdır.'
+                    },
+                    {
+                        question: 'Trojan malware\'inin temel özelliği nedir?',
+                        options: ['Kendini kopyalar', 'Yararlı yazılım gibi görünür', 'Ağ üzerinden yayılır', 'Dosyaları şifreler'],
+                        correct: 1,
+                        explanation: 'Trojanlar, Truva Atı efsanesinden adını alır ve yararlı yazılım kılığında gizlice zararlı aktiviteler gerçekleştirir.'
+                    },
+                    {
+                        question: 'Worm malware\'inin virüsten farkı nedir?',
+                        options: ['Daha zararlıdır', 'Host dosyaya ihtiyaç duymaz', 'Daha hızlıdır', 'Daha büyüktür'],
+                        correct: 1,
+                        explanation: 'Wormlar, virüslerden farklı olarak host dosyaya ihtiyaç duymadan kendilerini kopyalayabilir ve yayabilir.'
+                    },
+                    {
+                        question: 'Ransomware\'in temel amacı nedir?',
+                        options: ['Sistem yavaşlatma', 'Bilgi çalma', 'Fidye talep etme', 'Reklam gösterme'],
+                        correct: 2,
+                        explanation: 'Ransomware, dosyaları şifreleyerek erişimi engeller ve şifre çözme karşılığında fidye talep eder.'
+                    },
+                    {
+                        question: 'Spyware\'in temel işlevi nedir?',
+                        options: ['Virüs yaymak', 'Kullanıcıyı izlemek', 'Sistem bozmak', 'Reklam göstermek'],
+                        correct: 1,
+                        explanation: 'Spyware, kullanıcının aktivitelerini gizlice izler ve kişisel bilgileri toplar.'
+                    },
+                    {
+                        question: 'En yaygın malware enfeksiyon yolu hangisidir?',
+                        options: ['USB cihazlar', 'E-posta ekleri', 'CD/DVD', 'Bluetooth'],
+                        correct: 1,
+                        explanation: 'E-posta ekleri, özellikle phishing saldırılarıyla birlikte en yaygın malware enfeksiyon yoludur.'
+                    },
+                    {
+                        question: 'Malware\'den korunmak için en önemli önlem nedir?',
+                        options: ['Pahalı bilgisayar almak', 'İnterneti kullanmamak', 'Güncel antivirus kullanmak', 'Sadece mobil cihaz kullanmak'],
+                        correct: 2,
+                        explanation: 'Güncel antivirus yazılımı, malware tehditlerine karşı en temel ve etkili korunma yöntemlerinden biridir.'
+                    },
+                    {
+                        question: 'Ransomware saldırısına karşı en iyi korunma yöntemi nedir?',
+                        options: ['Güçlü şifre', 'Düzenli yedekleme', 'Güvenlik duvarı', 'VPN kullanımı'],
+                        correct: 1,
+                        explanation: 'Düzenli ve güvenli yedekleme, ransomware saldırısında dosyaları kurtarmanın en etkili yoludur.'
+                    },
+                    {
+                        question: 'Rootkit nedir?',
+                        options: ['Kök dizin temizleyici', 'Sistem seviyesinde gizlenen malware', 'Ağaç kökü virüsü', 'Yönetici araçları'],
+                        correct: 1,
+                        explanation: 'Rootkit, işletim sistemi seviyesinde gizlenerek tespit edilmesini zorlaştıran malware türüdür.'
+                    },
+                    {
+                        question: 'Keylogger\'ın amacı nedir?',
+                        options: ['Anahtar üretme', 'Klavye vuruşlarını kaydetme', 'Kapı kilitleme', 'Şifre oluşturma'],
+                        correct: 1,
+                        explanation: 'Keylogger, kullanıcının klavye vuruşlarını kaydederek şifre ve hassas bilgileri çalmaya çalışır.'
+                    },
+                    {
+                        question: 'Botnet nedir?',
+                        options: ['Robot ağı', 'Enfekte bilgisayarlar ağı', 'Otomatik yazılım', 'Ağ botu'],
+                        correct: 1,
+                        explanation: 'Botnet, malware ile enfekte edilmiş ve uzaktan kontrol edilen bilgisayarlar ağıdır.'
+                    },
+                    {
+                        question: 'Fileless malware\'in özelliği nedir?',
+                        options: ['Dosya boyutu çok küçük', 'Diske yazılmadan çalışır', 'Sadece metin dosyası', 'Dosya uzantısı yok'],
+                        correct: 1,
+                        explanation: 'Fileless malware, diske dosya yazmadan doğrudan bellekte çalışarak tespit edilmesini zorlaştırır.'
+                    },
+                    {
+                        question: 'Polymorphic virus nedir?',
+                        options: ['Çok şekilli virüs', 'Şeklini değiştiren virüs', 'Polimer virüs', 'Çoklu platform virüsü'],
+                        correct: 1,
+                        explanation: 'Polymorphic virüs, her enfeksiyonda kodunu değiştirerek antivirus tespit sistemlerinden kaçmaya çalışır.'
+                    },
+                    {
+                        question: 'Cryptojacking nedir?',
+                        options: ['Şifre kırma', 'İzinsiz kripto para madenciliği', 'Şifreleme saldırısı', 'Kripto para çalma'],
+                        correct: 1,
+                        explanation: 'Cryptojacking, kurbanın bilgisayarını izinsiz olarak kripto para madenciliği için kullanma saldırısıdır.'
+                    },
+                    {
+                        question: 'Zero-day exploit nedir?',
+                        options: ['Sıfır günlük deneme', 'Henüz bilinmeyen güvenlik açığı sömürüsü', 'Günlük sıfırlama', 'Sıfır maliyetli saldırı'],
+                        correct: 1,
+                        explanation: 'Zero-day exploit, henüz keşfedilmemiş veya yamalanmamış güvenlik açıklarını hedef alan saldırılardır.'
+                    },
+                    {
+                        question: 'Logic bomb nedir?',
+                        options: ['Mantık hatası', 'Belirli koşulda aktifleşen zararlı kod', 'Bomba imha yazılımı', 'Mantık oyunu'],
+                        correct: 1,
+                        explanation: 'Logic bomb, belirli bir tarih, olay veya koşul gerçekleştiğinde aktifleşen zararlı kod parçasıdır.'
+                    },
+                    {
+                        question: 'Scareware nedir?',
+                        options: ['Korku filmi yazılımı', 'Sahte güvenlik uyarıları ile kandırma', 'Korkutucu ses çıkaran program', 'Ekran koruyucu'],
+                        correct: 1,
+                        explanation: 'Scareware, sahte güvenlik uyarıları göstererek kullanıcıları zararlı yazılım satın almaya yönlendiren aldatmaca türüdür.'
+                    }
+                ]
+            },
+            'ag-guvenligi': {
+                title: 'Ağ Güvenliği Temelleri',
+                description: 'Ağ güvenliği ve güvenli bağlantı yöntemleri',
+                objectives: [
+                    'Ağ güvenliği temellerini öğrenme',
+                    'Güvenli Wi-Fi kullanımı',
+                    'VPN teknolojisini anlama',
+                    'Güvenlik duvarı işlevlerini kavrama'
+                ],
+                content: [
+                    {
+                        title: 'Ağ Güvenliği Nedir?',
+                        text: 'Ağ güvenliği, bilgisayar ağlarını yetkisiz erişim, saldırı ve veri hırsızlığından korumak için alınan önlemlerin tümüdür. Hem donanım hem de yazılım çözümlerini içerir.'
+                    },
+                    {
+                        title: 'Wi-Fi Güvenliği',
+                        text: 'Açık Wi-Fi ağları büyük risk taşır. WPA3 şifrelemesi kullanın, güçlü şifreler seçin, misafir ağı oluşturun ve düzenli olarak şifreleri değiştirin. Halka açık Wi-Fi\'lerde hassas işlemler yapmayın.'
+                    },
+                    {
+                        title: 'VPN (Virtual Private Network)',
+                        text: 'VPN, internet bağlantınızı şifreleyerek güvenli bir tünel oluşturur. Özellikle halka açık Wi-Fi kullanırken, coğrafi kısıtlamaları aşmak için ve gizliliği artırmak için kullanılır.'
+                    },
+                    {
+                        title: 'Güvenlik Duvarı (Firewall)',
+                        text: 'Güvenlik duvarı, ağ trafiğini izler ve belirlenen kurallara göre trafiği engeller veya geçirir. Hem donanım hem yazılım tabanlı çözümler mevcuttur. Her cihazda aktif olmalıdır.'
+                    },
+                    {
+                        title: 'Ağ Saldırı Türleri',
+                        text: 'Man-in-the-middle, DDoS, packet sniffing, evil twin, DNS spoofing ve ARP poisoning gibi saldırı türleri vardır. Her birinin farklı korunma yöntemleri bulunur.'
+                    },
+                    {
+                        title: 'Güvenli Ağ Yapılandırması',
+                        text: 'Varsayılan şifreleri değiştirin, gereksiz servisleri kapatın, ağ segmentasyonu yapın, erişim kontrolü uygulayın ve düzenli güvenlik güncellemeleri yapın.'
+                    },
+                    {
+                        title: 'Mobil Ağ Güvenliği',
+                        text: 'Mobil cihazlarda otomatik Wi-Fi bağlantısını kapatın, Bluetooth\'u gerekmedikçe kapalı tutun, mobil hotspot güvenliğine dikkat edin ve mobil VPN kullanın.'
+                    },
+                    {
+                        title: 'İzleme ve Tespit',
+                        text: 'Ağ trafiğini düzenli izleyin, anormal aktiviteleri tespit edin, log kayıtlarını kontrol edin ve güvenlik olaylarına hızlı müdahale edin.'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'En güvenli Wi-Fi şifreleme standardı hangisidir?',
+                        options: ['WEP', 'WPA', 'WPA2', 'WPA3'],
+                        correct: 3,
+                        explanation: 'WPA3, en yeni ve en güvenli Wi-Fi şifreleme standardıdır. Daha güçlü şifreleme ve gelişmiş güvenlik özellikleri sunar.'
+                    },
+                    {
+                        question: 'VPN\'in temel işlevi nedir?',
+                        options: ['İnterneti hızlandırmak', 'Bağlantıyı şifrelemek', 'Virüs temizlemek', 'Dosya paylaşmak'],
+                        correct: 1,
+                        explanation: 'VPN, internet bağlantınızı şifreleyerek güvenli bir tünel oluşturur ve gizliliğinizi korur.'
+                    },
+                    {
+                        question: 'Halka açık Wi-Fi kullanırken en büyük risk nedir?',
+                        options: ['Yavaş internet', 'Veri sınırı', 'Veri dinleme', 'Yüksek maliyet'],
+                        correct: 2,
+                        explanation: 'Halka açık Wi-Fi ağlarında verileriniz kolayca dinlenebilir ve çalınabilir.'
+                    },
+                    {
+                        question: 'Güvenlik duvarının temel görevi nedir?',
+                        options: ['Virüs temizleme', 'Ağ trafiğini filtreleme', 'Şifre yönetimi', 'Dosya yedekleme'],
+                        correct: 1,
+                        explanation: 'Güvenlik duvarı, gelen ve giden ağ trafiğini izler ve belirlenen kurallara göre filtreler.'
+                    },
+                    {
+                        question: 'Man-in-the-middle saldırısı nedir?',
+                        options: ['Ortadaki adam saldırısı', 'Çoklu kullanıcı saldırısı', 'Merkezi sunucu saldırısı', 'Mobil cihaz saldırısı'],
+                        correct: 0,
+                        explanation: 'Man-in-the-middle, saldırganın iki taraf arasındaki iletişimi gizlice dinlediği veya manipüle ettiği saldırı türüdür.'
+                    },
+                    {
+                        question: 'Evil Twin saldırısı nedir?',
+                        options: ['İkiz virüs', 'Sahte Wi-Fi erişim noktası', 'Çift şifreleme', 'İkili doğrulama'],
+                        correct: 1,
+                        explanation: 'Evil Twin, meşru Wi-Fi erişim noktasını taklit eden sahte erişim noktası oluşturma saldırısıdır.'
+                    },
+                    {
+                        question: 'DDoS saldırısının amacı nedir?',
+                        options: ['Veri çalmak', 'Servisi kullanılamaz hale getirmek', 'Şifre kırmak', 'Virüs yaymak'],
+                        correct: 1,
+                        explanation: 'DDoS (Distributed Denial of Service) saldırısı, hedef sistemi aşırı trafik ile boğarak hizmet veremez hale getirmeyi amaçlar.'
+                    },
+                    {
+                        question: 'Ağ segmentasyonunun amacı nedir?',
+                        options: ['Hızı artırmak', 'Güvenliği artırmak', 'Maliyeti düşürmek', 'Kurulumu kolaylaştırmak'],
+                        correct: 1,
+                        explanation: 'Ağ segmentasyonu, ağı küçük parçalara bölerek güvenlik risklerini azaltır ve saldırının yayılmasını engeller.'
+                    },
+                    {
+                        question: 'WPS (Wi-Fi Protected Setup) güvenlik açısından neden tehlikelidir?',
+                        options: ['Çok yavaş', 'PIN kırılabilir', 'Pahalı', 'Karmaşık'],
+                        correct: 1,
+                        explanation: 'WPS PIN\'i brute force saldırılarıyla kırılabilir, bu nedenle güvenlik açısından risk oluşturur.'
+                    },
+                    {
+                        question: 'MAC adresi filtreleme ne kadar güvenlidir?',
+                        options: ['Çok güvenli', 'Orta güvenli', 'Düşük güvenli', 'Güvensiz'],
+                        correct: 2,
+                        explanation: 'MAC adresleri kolayca taklit edilebilir (spoofing), bu nedenle tek başına güvenli bir yöntem değildir.'
+                    },
+                    {
+                        question: 'Honeypot nedir?',
+                        options: ['Bal üretim sistemi', 'Saldırganları çekmek için kurulan tuzak sistem', 'Şifreleme yöntemi', 'Ağ hızlandırıcı'],
+                        correct: 1,
+                        explanation: 'Honeypot, saldırganları çekerek onları izlemek ve saldırı tekniklerini öğrenmek için kurulan tuzak sistemdir.'
+                    },
+                    {
+                        question: 'IDS ve IPS arasındaki temel fark nedir?',
+                        options: ['IDS tespit eder, IPS engeller', 'IDS pahalı, IPS ucuz', 'IDS hızlı, IPS yavaş', 'Fark yok'],
+                        correct: 0,
+                        explanation: 'IDS (Intrusion Detection System) saldırıları tespit eder, IPS (Intrusion Prevention System) ise tespit ettiği saldırıları engeller.'
+                    },
+                    {
+                        question: 'Zero Trust ağ modeli neyi ifade eder?',
+                        options: ['Hiç güvenlik yok', 'Hiçbir şeye güvenme', 'Sıfır maliyet', 'Sıfır yapılandırma'],
+                        correct: 1,
+                        explanation: 'Zero Trust modeli, "hiçbir şeye güvenme, her şeyi doğrula" prensibine dayanır ve sürekli doğrulama gerektirir.'
+                    },
+                    {
+                        question: 'VLAN\'ın güvenlik faydası nedir?',
+                        options: ['Hız artışı', 'Trafik izolasyonu', 'Maliyet azaltma', 'Kolay kurulum'],
+                        correct: 1,
+                        explanation: 'VLAN, ağ trafiğini mantıksal olarak ayırarak farklı departmanlar arası trafiği izole eder ve güvenliği artırır.'
+                    }
+                ]
+            },
+            'kriptografi': {
+                title: 'Temel Kriptografi',
+                description: 'Şifreleme ve dijital imza temelleri',
+                objectives: [
+                    'Şifreleme temellerini öğrenme',
+                    'Simetrik ve asimetrik şifrelemeyi anlama',
+                    'Dijital imza kavramını kavrama',
+                    'Hash fonksiyonlarını öğrenme'
+                ],
+                content: [
+                    {
+                        title: 'Kriptografi Nedir?',
+                        text: 'Kriptografi, bilgiyi yetkisiz kişilerden korumak için şifreleme ve şifre çözme tekniklerinin bilimi ve sanatıdır. Gizlilik, bütünlük, kimlik doğrulama ve inkar edememe prensiplerini sağlar.'
+                    },
+                    {
+                        title: 'Simetrik Şifreleme',
+                        text: 'Simetrik şifrelemede aynı anahtar hem şifreleme hem şifre çözme için kullanılır. Hızlıdır ancak anahtar paylaşımı sorun yaratabilir. AES, DES gibi algoritmalar kullanılır.'
+                    },
+                    {
+                        title: 'Asimetrik Şifreleme',
+                        text: 'Asimetrik şifrelemede iki anahtar kullanılır: açık anahtar (public key) ve gizli anahtar (private key). RSA, ECC gibi algoritmalar kullanılır. Anahtar değişimi güvenlidir ancak yavaştır.'
+                    },
+                    {
+                        title: 'Hash Fonksiyonları',
+                        text: 'Hash fonksiyonları, herhangi boyuttaki veriyi sabit boyutlu özet değere dönüştürür. Tek yönlüdür ve aynı girdi her zaman aynı çıktıyı verir. SHA-256, MD5 gibi algoritmalar vardır.'
+                    },
+                    {
+                        title: 'Dijital İmza',
+                        text: 'Dijital imza, mesajın kimden geldiğini doğrular ve değiştirilmediğini garanti eder. Gönderenin gizli anahtarı ile oluşturulur, açık anahtarı ile doğrulanır.'
+                    },
+                    {
+                        title: 'SSL/TLS Protokolü',
+                        text: 'SSL/TLS, internet üzerindeki veri iletimini şifreler. HTTPS bağlantılarında kullanılır. Hem simetrik hem asimetrik şifreleme kullanarak güvenli iletişim sağlar.'
+                    },
+                    {
+                        title: 'Anahtar Yönetimi',
+                        text: 'Şifreleme anahtarlarının güvenli üretimi, dağıtımı, saklanması ve yok edilmesi kritik öneme sahiptir. Zayıf anahtar yönetimi tüm güvenliği tehlikeye atar.'
+                    },
+                    {
+                        title: 'Günlük Hayatta Kriptografi',
+                        text: 'Online bankacılık, e-ticaret, mesajlaşma uygulamaları, Wi-Fi şifreleme, disk şifreleme ve dijital sertifikalar günlük hayatta kriptografi kullanım örnekleridir.'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'Simetrik şifrelemede kaç anahtar kullanılır?',
+                        options: ['1', '2', '3', '4'],
+                        correct: 0,
+                        explanation: 'Simetrik şifrelemede hem şifreleme hem şifre çözme için aynı tek anahtar kullanılır.'
+                    },
+                    {
+                        question: 'Asimetrik şifrelemede kullanılan anahtar çifti nedir?',
+                        options: ['Ana-yedek anahtar', 'Açık-gizli anahtar', 'Birincil-ikincil anahtar', 'Şifreleme-doğrulama anahtarı'],
+                        correct: 1,
+                        explanation: 'Asimetrik şifrelemede açık anahtar (public key) ve gizli anahtar (private key) çifti kullanılır.'
+                    },
+                    {
+                        question: 'Hash fonksiyonunun temel özelliği nedir?',
+                        options: ['İki yönlü çalışır', 'Tek yönlü çalışır', 'Şifreleme yapar', 'Anahtar üretir'],
+                        correct: 1,
+                        explanation: 'Hash fonksiyonları tek yönlüdür, yani hash değerinden orijinal veriyi geri çıkarmak mümkün değildir.'
+                    },
+                    {
+                        question: 'Dijital imzanın amacı nedir?',
+                        options: ['Veriyi şifrelemek', 'Kimlik doğrulama ve bütünlük', 'Hızı artırmak', 'Boyutu küçültmek'],
+                        correct: 1,
+                        explanation: 'Dijital imza, mesajın kimden geldiğini doğrular ve içeriğin değiştirilmediğini garanti eder.'
+                    },
+                    {
+                        question: 'HTTPS bağlantılarında hangi protokol kullanılır?',
+                        options: ['FTP', 'SMTP', 'SSL/TLS', 'HTTP'],
+                        correct: 2,
+                        explanation: 'HTTPS, HTTP protokolünün SSL/TLS ile şifrelenmiş halidir.'
+                    },
+                    {
+                        question: 'AES hangi şifreleme türüne örnektir?',
+                        options: ['Simetrik', 'Asimetrik', 'Hash', 'Hibrit'],
+                        correct: 0,
+                        explanation: 'AES (Advanced Encryption Standard), yaygın kullanılan bir simetrik şifreleme algoritmasıdır.'
+                    },
+                    {
+                        question: 'RSA hangi şifreleme türüne örnektir?',
+                        options: ['Simetrik', 'Asimetrik', 'Hash', 'Hibrit'],
+                        correct: 1,
+                        explanation: 'RSA, en bilinen asimetrik şifreleme algoritmalarından biridir.'
+                    },
+                    {
+                        question: 'Kriptografinin temel prensiplerinden biri değildir?',
+                        options: ['Gizlilik', 'Bütünlük', 'Hız', 'Kimlik doğrulama'],
+                        correct: 2,
+                        explanation: 'Kriptografinin temel prensipleri: gizlilik, bütünlük, kimlik doğrulama ve inkar edememe\'dir. Hız bir performans kriteri olup temel prensip değildir.'
+                    },
+                    {
+                        question: 'Perfect Forward Secrecy (PFS) nedir?',
+                        options: ['Mükemmel şifreleme', 'Geçmiş oturumları koruma', 'Hızlı şifreleme', 'Otomatik şifreleme'],
+                        correct: 1,
+                        explanation: 'PFS, uzun vadeli anahtarlar ele geçirilse bile geçmiş oturumların güvenli kalmasını sağlayan özelliktir.'
+                    },
+                    {
+                        question: 'Elliptic Curve Cryptography (ECC) avantajı nedir?',
+                        options: ['Daha hızlı', 'Daha küçük anahtar boyutu', 'Daha ucuz', 'Daha kolay'],
+                        correct: 1,
+                        explanation: 'ECC, RSA ile aynı güvenlik seviyesini daha küçük anahtar boyutlarıyla sağlar, bu da performans avantajı getirir.'
+                    },
+                    {
+                        question: 'Salt nedir ve neden kullanılır?',
+                        options: ['Tuz kristali', 'Hash fonksiyonuna eklenen rastgele veri', 'Şifreleme anahtarı', 'Doğrulama kodu'],
+                        correct: 1,
+                        explanation: 'Salt, hash fonksiyonuna eklenen rastgele veri olup rainbow table saldırılarını önler.'
+                    },
+                    {
+                        question: 'Quantum cryptography\'nin temel prensibi nedir?',
+                        options: ['Hızlı hesaplama', 'Kuantum fiziği yasaları', 'Büyük sayılar', 'Karmaşık algoritmalar'],
+                        correct: 1,
+                        explanation: 'Kuantum kriptografi, kuantum mekaniği yasalarını kullanarak teorik olarak kırılamaz güvenlik sağlar.'
+                    },
+                    {
+                        question: 'HMAC nedir?',
+                        options: ['Hash tabanlı mesaj doğrulama kodu', 'Hibrit şifreleme', 'Hızlı MAC adresi', 'HTTP güvenlik protokolü'],
+                        correct: 0,
+                        explanation: 'HMAC, hash fonksiyonu ve gizli anahtar kullanarak mesaj bütünlüğü ve kimlik doğrulaması sağlar.'
+                    },
+                    {
+                        question: 'Diffie-Hellman anahtar değişiminin amacı nedir?',
+                        options: ['Şifre kırma', 'Güvenli anahtar paylaşımı', 'Hızlı şifreleme', 'Veri sıkıştırma'],
+                        correct: 1,
+                        explanation: 'Diffie-Hellman, iki tarafın güvensiz kanal üzerinden güvenli bir şekilde ortak anahtar oluşturmasını sağlar.'
+                    }
+                ]
+            },
+            'guvenli-internet': {
+                title: 'Güvenli İnternet Kullanımı',
+                description: 'Web tarayıcısı güvenliği ve güvenli gezinme',
+                objectives: [
+                    'Güvenli web gezinme alışkanlıkları',
+                    'Tarayıcı güvenlik ayarları',
+                    'Güvenli indirme ve kurulum',
+                    'Online alışveriş güvenliği'
+                ],
+                content: [
+                    {
+                        title: 'Güvenli Web Gezinme',
+                        text: 'İnternet gezinirken URL\'leri dikkatli kontrol edin, HTTPS kullanan siteleri tercih edin, şüpheli linklere tıklamayın ve bilinmeyen sitelerden dosya indirmeyin. Tarayıcı uyarılarını ciddiye alın.'
+                    },
+                    {
+                        title: 'Tarayıcı Güvenlik Ayarları',
+                        text: 'Tarayıcınızı güncel tutun, güvenlik ayarlarını yükseltin, otomatik form doldurma özelliğini sınırlayın, çerezleri yönetin ve gereksiz eklentileri kaldırın.'
+                    },
+                    {
+                        title: 'Güvenli İndirme',
+                        text: 'Sadece güvenilir kaynaklardan yazılım indirin, resmi web sitelerini kullanın, indirilen dosyaları virüs taramasından geçirin ve crackli yazılımlardan kaçının.'
+                    },
+                    {
+                        title: 'Online Alışveriş Güvenliği',
+                        text: 'Güvenilir e-ticaret sitelerini kullanın, SSL sertifikası kontrol edin, güvenli ödeme yöntemlerini tercih edin, kişisel bilgileri gereksiz paylaşmayın ve hesap hareketlerinizi takip edin.'
+                    },
+                    {
+                        title: 'Sosyal Medya Güvenliği',
+                        text: 'Gizlilik ayarlarını düzenleyin, bilinmeyen kişilerden gelen istekleri kabul etmeyin, kişisel bilgileri sınırlı paylaşın ve şüpheli linklere tıklamayın.'
+                    },
+                    {
+                        title: 'E-posta Güvenliği',
+                        text: 'Spam filtrelerini aktif tutun, şüpheli ekleri açmayın, gönderen adreslerini doğrulayın ve hassas bilgileri e-posta ile paylaşmayın.'
+                    },
+                    {
+                        title: 'Çocuk Güvenliği',
+                        text: 'Ebeveyn kontrol yazılımları kullanın, çocuklarla internet güvenliği hakkında konuşun, güvenli arama motorları ayarlayın ve online aktivitelerini takip edin.'
+                    },
+                    {
+                        title: 'Gizlilik Koruması',
+                        text: 'VPN kullanın, gizli gezinme modunu bilin, çerez ayarlarını yönetin, reklam engelleyici kullanın ve dijital ayak izinizi minimize edin.'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'Güvenli bir web sitesinin URL\'si nasıl başlar?',
+                        options: ['http://', 'https://', 'ftp://', 'www.'],
+                        correct: 1,
+                        explanation: 'HTTPS ile başlayan URL\'ler SSL/TLS şifrelemesi kullanır ve güvenli bağlantı sağlar.'
+                    },
+                    {
+                        question: 'Online alışverişte en güvenli ödeme yöntemi hangisidir?',
+                        options: ['Banka havalesi', 'Kredi kartı', 'Kapıda ödeme', 'Sanal kart'],
+                        correct: 3,
+                        explanation: 'Sanal kartlar, gerçek kart bilgilerinizi koruyarak online alışverişlerde en güvenli ödeme yöntemini sunar.'
+                    },
+                    {
+                        question: 'Tarayıcı eklentileri konusunda ne yapmalısınız?',
+                        options: ['Hepsini kurmak', 'Hiç kurmamak', 'Sadece gerekli olanları kurmak', 'En popüler olanları kurmak'],
+                        correct: 2,
+                        explanation: 'Sadece gerçekten ihtiyaç duyduğunuz ve güvenilir kaynaklardan gelen eklentileri kurmalısınız.'
+                    },
+                    {
+                        question: 'Çerezler (cookies) nedir?',
+                        options: ['Virüs türü', 'Web sitesi veri dosyaları', 'Şifreleme yöntemi', 'Güvenlik yazılımı'],
+                        correct: 1,
+                        explanation: 'Çerezler, web sitelerinin tarayıcınızda sakladığı küçük veri dosyalarıdır ve kullanıcı deneyimini kişiselleştirmek için kullanılır.'
+                    },
+                    {
+                        question: 'Gizli gezinme modu ne sağlar?',
+                        options: ['Tam anonimlik', 'Virüs koruması', 'Yerel geçmiş saklamama', 'Hız artışı'],
+                        correct: 2,
+                        explanation: 'Gizli gezinme modu, tarayıcı geçmişi, çerezler ve form verilerini yerel olarak saklamaz, ancak tam anonimlik sağlamaz.'
+                    },
+                    {
+                        question: 'Phishing sitelerinden korunmak için ne yapmalısınız?',
+                        options: ['URL\'yi dikkatli kontrol etmek', 'Hızlı tıklamak', 'Tüm linklere güvenmek', 'Antivirus kapatmak'],
+                        correct: 0,
+                        explanation: 'URL\'yi dikkatli kontrol etmek, yazım hatalarını ve şüpheli domain adreslerini fark etmenizi sağlar.'
+                    },
+                    {
+                        question: 'Güvenli dosya indirme için hangi kaynak tercih edilmelidir?',
+                        options: ['Torrent siteleri', 'Resmi web siteleri', 'Sosyal medya linkleri', 'E-posta ekleri'],
+                        correct: 1,
+                        explanation: 'Yazılımları her zaman resmi web sitelerinden veya güvenilir uygulama mağazalarından indirmelisiniz.'
+                    },
+                    {
+                        question: 'Sosyal medyada gizlilik için en önemli ayar hangisidir?',
+                        options: ['Profil fotoğrafı', 'Paylaşım görünürlüğü', 'Arkadaş sayısı', 'Durum güncellemeleri'],
+                        correct: 1,
+                        explanation: 'Paylaşımlarınızın kimler tarafından görülebileceğini kontrol etmek, gizliliğinizi korumanın en önemli yoludur.'
+                    },
+                    {
+                        question: 'DNS over HTTPS (DoH) neden önemlidir?',
+                        options: ['Hızlı DNS', 'DNS sorgularını şifreler', 'Ücretsiz DNS', 'Kolay kurulum'],
+                        correct: 1,
+                        explanation: 'DoH, DNS sorgularını HTTPS ile şifreleyerek gizliliği artırır ve DNS manipülasyonunu önler.'
+                    },
+                    {
+                        question: 'Content Security Policy (CSP) nedir?',
+                        options: ['İçerik lisanslama', 'XSS saldırılarını önleme mekanizması', 'İçerik sıkıştırma', 'İçerik dağıtım ağı'],
+                        correct: 1,
+                        explanation: 'CSP, web sayfalarının hangi kaynaklardan içerik yükleyebileceğini belirleyerek XSS saldırılarını önler.'
+                    },
+                    {
+                        question: 'Browser fingerprinting nedir?',
+                        options: ['Parmak izi tarama', 'Tarayıcı özelliklerinden kimlik belirleme', 'Güvenlik sertifikası', 'Şifreleme yöntemi'],
+                        correct: 1,
+                        explanation: 'Browser fingerprinting, tarayıcı özelliklerini kullanarak kullanıcıları benzersiz şekilde tanımlama tekniğidir.'
+                    },
+                    {
+                        question: 'HSTS (HTTP Strict Transport Security) ne sağlar?',
+                        options: ['Hızlı bağlantı', 'Zorunlu HTTPS kullanımı', 'Otomatik güncelleme', 'Veri sıkıştırma'],
+                        correct: 1,
+                        explanation: 'HSTS, web sitelerinin sadece HTTPS üzerinden erişilmesini zorunlu kılar ve protokol düşürme saldırılarını önler.'
+                    },
+                    {
+                        question: 'Clickjacking saldırısından korunmak için ne yapılır?',
+                        options: ['Güçlü şifre', 'X-Frame-Options başlığı', 'Antivirus', 'VPN'],
+                        correct: 1,
+                        explanation: 'X-Frame-Options başlığı, web sayfasının iframe içinde gösterilmesini engelleyerek clickjacking saldırılarını önler.'
+                    },
+                    {
+                        question: 'WebRTC IP sızıntısı nedir?',
+                        options: ['Web kamerası sızıntısı', 'Gerçek IP adresinin açığa çıkması', 'Ses sızıntısı', 'Veri sızıntısı'],
+                        correct: 1,
+                        explanation: 'WebRTC, VPN kullanırken bile gerçek IP adresinizi açığa çıkarabilir, bu nedenle devre dışı bırakılmalıdır.'
+                    }
+                ]
+            },
+            'mobil-guvenlik': {
+                title: 'Mobil Güvenlik',
+                description: 'Akıllı telefon ve tablet güvenliği',
+                objectives: [
+                    'Mobil cihaz güvenlik ayarları',
+                    'Uygulama güvenliği',
+                    'Mobil ödeme güvenliği',
+                    'Veri koruma yöntemleri'
+                ],
+                content: [
+                    {
+                        title: 'Mobil Güvenliğin Önemi',
+                        text: 'Akıllı telefonlar kişisel bilgilerimizin hazinesidir. Fotoğraflar, mesajlar, bankacılık uygulamaları, konum bilgileri ve daha fazlası cihazımızda saklanır. Bu nedenle mobil güvenlik kritik önem taşır.'
+                    },
+                    {
+                        title: 'Cihaz Kilitleme',
+                        text: 'Güçlü ekran kilidi kullanın: PIN, şifre, desen, parmak izi veya yüz tanıma. Otomatik kilit süresini kısa tutun. Kilit ekranında hassas bilgilerin görünmesini engelleyin.'
+                    },
+                    {
+                        title: 'Uygulama Güvenliği',
+                        text: 'Uygulamaları sadece resmi mağazalardan indirin (Google Play, App Store). Uygulama izinlerini dikkatli kontrol edin. Gereksiz izinler isteyen uygulamalara dikkat edin. Uygulamaları düzenli güncelleyin.'
+                    },
+                    {
+                        title: 'İşletim Sistemi Güncellemeleri',
+                        text: 'İşletim sistemi güncellemelerini hemen yükleyin. Güvenlik yamaları kritik önem taşır. Otomatik güncelleme özelliğini aktif edin. Eski ve desteklenmeyen cihazları kullanmayın.'
+                    },
+                    {
+                        title: 'Wi-Fi ve Bluetooth Güvenliği',
+                        text: 'Otomatik Wi-Fi bağlantısını kapatın. Halka açık Wi-Fi\'lerde VPN kullanın. Bluetooth\'u gerekmedikçe kapalı tutun. Bilinmeyen cihazlarla eşleşme yapmayın.'
+                    },
+                    {
+                        title: 'Mobil Ödeme Güvenliği',
+                        text: 'Resmi bankacılık uygulamalarını kullanın. İki faktörlü doğrulamayı aktif edin. İşlem bildirimlerini takip edin. Halka açık Wi-Fi\'de ödeme yapmayın. Cihaz kaybolduğunda kartları hemen bloke edin.'
+                    },
+                    {
+                        title: 'Veri Yedekleme ve Şifreleme',
+                        text: 'Düzenli veri yedeklemesi yapın. Cihaz şifrelemesini aktif edin. Bulut depolama güvenlik ayarlarını kontrol edin. Hassas dosyalar için ek şifreleme kullanın.'
+                    },
+                    {
+                        title: 'Kayıp/Çalınma Durumu',
+                        text: 'Uzaktan bulma özelliğini aktif edin. Uzaktan silme özelliğini ayarlayın. Cihazı kayıt altına alın (IMEI). SIM kart PIN\'i kullanın. Kayıp durumunda operatörü arayın.'
+                    }
+                ],
+                quiz: [
+                    {
+                        question: 'En güvenli mobil ekran kilidi türü hangisidir?',
+                        options: ['Desen', 'PIN', 'Şifre', 'Biyometrik + PIN'],
+                        correct: 3,
+                        explanation: 'Biyometrik doğrulama (parmak izi/yüz tanıma) ile PIN kombinasyonu en yüksek güvenliği sağlar.'
+                    },
+                    {
+                        question: 'Mobil uygulamaları nereden indirmelisiniz?',
+                        options: ['Herhangi bir web sitesi', 'Resmi uygulama mağazaları', 'E-posta ekleri', 'Sosyal medya linkleri'],
+                        correct: 1,
+                        explanation: 'Google Play Store ve Apple App Store gibi resmi mağazalar, uygulamaları güvenlik kontrolünden geçirir.'
+                    },
+                    {
+                        question: 'Halka açık Wi-Fi kullanırken ne yapmalısınız?',
+                        options: ['Bankacılık işlemleri yapmak', 'VPN kullanmak', 'Tüm uygulamaları açmak', 'Otomatik bağlantıyı açmak'],
+                        correct: 1,
+                        explanation: 'VPN, halka açık Wi-Fi\'lerde bağlantınızı şifreleyerek güvenliğinizi artırır.'
+                    },
+                    {
+                        question: 'Uygulama izinleri konusunda ne yapmalısınız?',
+                        options: ['Hepsini kabul etmek', 'Hiçbirini vermemek', 'Gerekli olanları vermek', 'Rastgele seçmek'],
+                        correct: 2,
+                        explanation: 'Uygulamalara sadece işlevleri için gerekli olan izinleri vermelisiniz.'
+                    },
+                    {
+                        question: 'Mobil cihazda iki faktörlü doğrulama nerede kullanılmalıdır?',
+                        options: ['Sadece e-posta', 'Sadece sosyal medya', 'Bankacılık ve önemli hesaplar', 'Oyun uygulamaları'],
+                        correct: 2,
+                        explanation: 'Bankacılık, e-posta ve diğer kritik hesaplarda iki faktörlü doğrulama mutlaka kullanılmalıdır.'
+                    },
+                    {
+                        question: 'Cihaz kaybı durumunda ilk yapılması gereken nedir?',
+                        options: ['Yeni cihaz almak', 'Uzaktan bulma özelliğini kullanmak', 'Hiçbir şey yapmamak', 'Sosyal medyada paylaşmak'],
+                        correct: 1,
+                        explanation: 'Find My Device (Android) veya Find My iPhone özelliği ile cihazı bulabilir, kilitleyebilir veya silebilirsiniz.'
+                    },
+                    {
+                        question: 'Mobil cihazda şifreleme neden önemlidir?',
+                        options: ['Hızı artırır', 'Pil ömrünü uzatır', 'Verileri korur', 'Depolama alanı açar'],
+                        correct: 2,
+                        explanation: 'Cihaz şifrelemesi, cihaz kaybolsa veya çalınsa bile verilerinizin güvende kalmasını sağlar.'
+                    },
+                    {
+                        question: 'Bluetooth güvenliği için ne yapmalısınız?',
+                        options: ['Her zaman açık tutmak', 'Gerekmedikçe kapatmak', 'Herkesle eşleşmek', 'Ayarları değiştirmemek'],
+                        correct: 1,
+                        explanation: 'Bluetooth\'u gerekmedikçe kapalı tutmak, yetkisiz erişim ve pil tüketimini önler.'
+                    },
+                    {
+                        question: 'Mobile Device Management (MDM) nedir?',
+                        options: ['Mobil oyun', 'Kurumsal cihaz yönetimi', 'Mobil uygulama', 'Cihaz tamiri'],
+                        correct: 1,
+                        explanation: 'MDM, şirketlerin çalışan mobil cihazlarını uzaktan yönetmesini ve güvenlik politikalarını uygulamasını sağlar.'
+                    },
+                    {
+                        question: 'Jailbreak/Root işleminin güvenlik riski nedir?',
+                        options: ['Hız kaybı', 'Güvenlik duvarını devre dışı bırakma', 'Pil tüketimi', 'Depolama kaybı'],
+                        correct: 1,
+                        explanation: 'Jailbreak/Root, işletim sisteminin güvenlik mekanizmalarını devre dışı bırakarak cihazı malware\'e açık hale getirir.'
+                    },
+                    {
+                        question: 'SIM swapping saldırısı nedir?',
+                        options: ['SIM kart değiştirme', 'Telefon numarasını başka SIM\'e taşıma', 'SIM kart kopyalama', 'SIM kart şifreleme'],
+                        correct: 1,
+                        explanation: 'SIM swapping, saldırganın kurbanın telefon numarasını kendi SIM kartına taşıyarak SMS tabanlı 2FA\'yı ele geçirmesidir.'
+                    },
+                    {
+                        question: 'App sandboxing nedir?',
+                        options: ['Uygulama test ortamı', 'Uygulamaları izole etme', 'Uygulama mağazası', 'Uygulama geliştirme'],
+                        correct: 1,
+                        explanation: 'App sandboxing, uygulamaları birbirinden ve sistem kaynaklarından izole ederek güvenliği artırır.'
+                    },
+                    {
+                        question: 'BYOD (Bring Your Own Device) politikasının riski nedir?',
+                        options: ['Maliyet artışı', 'Kişisel ve iş verilerinin karışması', 'Hız kaybı', 'Uyumluluk sorunu'],
+                        correct: 1,
+                        explanation: 'BYOD\'da kişisel cihazlarda iş verileri bulunması, veri sızıntısı ve güvenlik riskleri yaratır.'
+                    },
+                    {
+                        question: 'Mobile malware\'in en yaygın yayılma yolu nedir?',
+                        options: ['Bluetooth', 'Sahte uygulamalar', 'Wi-Fi', 'NFC'],
+                        correct: 1,
+                        explanation: 'Sahte veya zararlı uygulamalar, mobil malware\'in en yaygın yayılma yoludur.'
+                    }
+                ]
+            }
+        };
+
+        // Bölüm: LocalStorage Yardımcıları
+        const storage = {
+            getProgress: () => {
+                const saved = localStorage.getItem('cyberlearn_progress');
+                return saved ? JSON.parse(saved) : [];
+            },
+            
+            setProgress: (completedModules) => {
+                localStorage.setItem('cyberlearn_progress', JSON.stringify(completedModules));
+            },
+            
+            getScores: () => {
+                const saved = localStorage.getItem('cyberlearn_scores');
+                return saved ? JSON.parse(saved) : {};
+            },
+            
+            setScore: (moduleSlug, score) => {
+                const scores = storage.getScores();
+                scores[moduleSlug] = score;
+                localStorage.setItem('cyberlearn_scores', JSON.stringify(scores));
+            },
+            
+            getTheme: () => {
+                return localStorage.getItem('cyberlearn_theme') || 'light';
+            },
+            
+            setTheme: (theme) => {
+                localStorage.setItem('cyberlearn_theme', theme);
+            }
+        };
+
+        // Bölüm: Tema Yönetimi
+        const themeManager = {
+            init: () => {
+                const savedTheme = storage.getTheme();
+                themeManager.setTheme(savedTheme);
+                
+                document.getElementById('themeToggle').addEventListener('click', () => {
+                    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+                    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                    themeManager.setTheme(newTheme);
+                    storage.setTheme(newTheme);
+                });
+            },
+            
+            setTheme: (theme) => {
+                document.documentElement.setAttribute('data-theme', theme);
+                const themeToggle = document.getElementById('themeToggle');
+                themeToggle.textContent = theme === 'light' ? '🌙' : '☀️';
+                themeToggle.title = theme === 'light' ? 'Karanlık Tema' : 'Açık Tema';
+            }
+        };
+
+        // Bölüm: Router
+        const router = {
+            currentRoute: '',
+            
+            init: () => {
+                window.addEventListener('hashchange', router.handleRoute);
+                router.handleRoute();
+            },
+            
+            handleRoute: () => {
+                const hash = window.location.hash || '#/';
+                const [, route, param] = hash.split('/');
+                
+                router.currentRoute = hash;
+                
+                if (!route || route === '') {
+                    router.showHome();
+                } else if (route === 'module' && param) {
+                    router.showModule(param);
+                } else if (route === 'quiz' && param) {
+                    router.showQuiz(param);
+                } else if (route === 'progress') {
+                    router.showProgress();
+                } else {
+                    router.show404();
+                }
+                
+                router.updateActiveModule(param);
+                router.updateTitle(route, param);
+            },
+            
+            showHome: () => {
+                ui.renderHome();
+            },
+            
+            showModule: (slug) => {
+                if (modulesData[slug]) {
+                    ui.renderModule(slug);
+                } else {
+                    router.show404();
+                }
+            },
+            
+            showQuiz: (slug) => {
+                if (modulesData[slug]) {
+                    ui.renderQuiz(slug);
+                } else {
+                    router.show404();
+                }
+            },
+            
+            showProgress: () => {
+                ui.renderProgress();
+            },
+            
+            show404: () => {
+                ui.render404();
+            },
+            
+            updateActiveModule: (slug) => {
+                document.querySelectorAll('.module-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                
+                if (slug) {
+                    const activeLink = document.querySelector(`[data-module="${slug}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            },
+            
+            updateTitle: (route, param) => {
+                let title = 'Siber Güvenlik Eğitimi';
+                
+                if (route === 'module' && param && modulesData[param]) {
+                    title = `${modulesData[param].title} - ${title}`;
+                } else if (route === 'quiz' && param && modulesData[param]) {
+                    title = `${modulesData[param].title} Quiz - ${title}`;
+                } else if (route === 'progress') {
+                    title = `İlerleme Durumu - ${title}`;
+                }
+                
+                document.title = title;
+            },
+            
+            navigate: (path) => {
+                window.location.hash = path;
+            }
+        };
+
+        // Bölüm: UI Yönetimi
+        const ui = {
+            renderHome: () => {
+                const contentArea = document.getElementById('contentArea');
+                contentArea.innerHTML = `
+                    <div class="fade-in">
+                        <h1>Siber Güvenlik Eğitimi</h1>
+                        <p class="mb-4">Dijital dünyada güvenliğinizi sağlamak için gerekli bilgileri öğrenin. Her modül, pratik bilgiler ve interaktif quizler içerir.</p>
+                        
+                        <div class="learning-objectives">
+                            <h4>🎯 Bu Eğitimden Neler Öğreneceksiniz?</h4>
+                            <ul>
+                                <li>Güçlü şifre oluşturma ve yönetme teknikleri</li>
+                                <li>Phishing ve sosyal mühendislik saldırılarını tanıma</li>
+                                <li>Malware türleri ve korunma yöntemleri</li>
+                                <li>Ağ güvenliği ve güvenli internet kullanımı</li>
+                                <li>Kriptografi temelleri ve dijital güvenlik</li>
+                                <li>Mobil cihaz güvenliği</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary" onclick="router.navigate('#/module/sifre-guvenligi')">
+                                Eğitime Başla
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            renderModule: (slug) => {
+                const module = modulesData[slug];
+                const contentArea = document.getElementById('contentArea');
+                
+                // İçindekiler oluştur
+                const tocItems = module.content.map((item, index) => 
+                    `<li class="toc-item"><a href="#section-${index}" class="toc-link">${item.title}</a></li>`
+                ).join('');
+                
+                // İçerik bölümlerini oluştur
+                const contentSections = module.content.map((item, index) => `
+                    <div id="section-${index}" class="mb-4">
+                        <h3>${item.title}</h3>
+                        <p>${item.text.replace(/\n/g, '<br>')}</p>
+                    </div>
+                `).join('');
+                
+                contentArea.innerHTML = `
+                    <div class="fade-in">
+                        <div class="flex justify-between items-center mb-4">
+                            <h1>${module.title}</h1>
+                            <button class="btn btn-secondary" onclick="router.navigate('#/')">
+                                ← Ana Sayfa
+                            </button>
+                        </div>
+                        
+                        <div class="learning-objectives">
+                            <h4>🎯 Öğrenme Hedefleri</h4>
+                            <p>Bu modülü tamamladıktan sonra şunları yapabileceksiniz:</p>
+                            <ul>
+                                ${module.objectives.map(obj => `<li>${obj}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="table-of-contents">
+                            <h4>📋 İçindekiler</h4>
+                            <ul class="toc-list">
+                                ${tocItems}
+                            </ul>
+                        </div>
+                        
+                        <div class="module-content">
+                            ${contentSections}
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button class="btn btn-primary" onclick="router.navigate('#/quiz/${slug}')">
+                                Quizi Başlat
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // Smooth scroll için toc linklerine event listener ekle
+                document.querySelectorAll('.toc-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    });
+                });
+            },
+            
+            renderQuiz: (slug) => {
+                const module = modulesData[slug];
+                const contentArea = document.getElementById('contentArea');
+                
+                contentArea.innerHTML = `
+                    <div class="fade-in">
+                        <div class="flex justify-between items-center mb-4">
+                            <h1>${module.title} - Quiz</h1>
+                            <button class="btn btn-secondary" onclick="router.navigate('#/module/${slug}')">
+                                ← Modüle Dön
+                            </button>
+                        </div>
+                        
+                        <div class="quiz-container">
+                            <div id="quizContent">
+                                <!-- Quiz içeriği JavaScript ile doldurulacak -->
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                quiz.init(slug);
+            },
+            
+            renderProgress: () => {
+                const contentArea = document.getElementById('contentArea');
+                const completedModules = storage.getProgress();
+                const scores = storage.getScores();
+                const totalModules = Object.keys(modulesData).length;
+                const progressPercentage = Math.round((completedModules.length / totalModules) * 100);
+                
+                const moduleStats = Object.entries(modulesData).map(([slug, module]) => {
+                    const isCompleted = completedModules.includes(slug);
+                    const score = scores[slug];
+                    
+                    return `
+                        <div class="module-item">
+                            <div class="module-link ${isCompleted ? 'completed' : ''}">
+                                <div class="module-title">${module.title}</div>
+                                <div class="module-status">
+                                    ${isCompleted ? 
+                                        `✅ Tamamlandı ${score ? `(${score.correct}/${score.total})` : ''}` : 
+                                        '⏳ Henüz başlanmadı'
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                
+                contentArea.innerHTML = `
+                    <div class="fade-in">
+                        <div class="flex justify-between items-center mb-4">
+                            <h1>İlerleme Durumu</h1>
+                            <button class="btn btn-secondary" onclick="router.navigate('#/')">
+                                ← Ana Sayfa
+                            </button>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <h3>Genel İlerleme</h3>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progressPercentage}%"></div>
+                            </div>
+                            <p class="text-center">${completedModules.length}/${totalModules} Modül Tamamlandı (%${progressPercentage})</p>
+                        </div>
+                        
+                        <div class="module-content">
+                            <h3>Modül Detayları</h3>
+                            <div class="module-list">
+                                ${moduleStats}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+            
+            render404: () => {
+                const contentArea = document.getElementById('contentArea');
+                contentArea.innerHTML = `
+                    <div class="fade-in text-center">
+                        <h1>404 - Sayfa Bulunamadı</h1>
+                        <p class="mb-4">Aradığınız sayfa mevcut değil veya taşınmış olabilir.</p>
+                        <button class="btn btn-primary" onclick="router.navigate('#/')">
+                            Ana Sayfaya Dön
+                        </button>
+                    </div>
+                `;
+            },
+            
+            updateProgress: () => {
+                const completedModules = storage.getProgress();
+                const totalModules = Object.keys(modulesData).length;
+                const progressPercentage = Math.round((completedModules.length / totalModules) * 100);
+                
+                const progressFill = document.getElementById('progressFill');
+                const progressText = document.getElementById('progressText');
+                
+                if (progressFill && progressText) {
+                    progressFill.style.width = `${progressPercentage}%`;
+                    progressText.textContent = `${completedModules.length}/${totalModules} Modül Tamamlandı`;
+                }
+            },
+            
+            renderModuleList: () => {
+                const moduleList = document.getElementById('moduleList');
+                const completedModules = storage.getProgress();
+                
+                const moduleItems = Object.entries(modulesData).map(([slug, module]) => {
+                    const isCompleted = completedModules.includes(slug);
+                    return `
+                        <li class="module-item">
+                            <a href="#/module/${slug}" class="module-link ${isCompleted ? 'completed' : ''}" data-module="${slug}">
+                                <div class="module-title">${module.title}</div>
+                                <div class="module-status">
+                                    ${isCompleted ? '✅ Tamamlandı' : '📖 Başla'}
+                                </div>
+                            </a>
+                        </li>
+                    `;
+                }).join('');
+                
+                moduleList.innerHTML = moduleItems;
+            }
+        };
+
+        // Bölüm: Quiz Yönetimi
+        const quiz = {
+            currentModule: '',
+            currentQuestion: 0,
+            answers: [],
+            showExplanations: false,
+            shuffledQuestions: [],
+            
+            init: (moduleSlug) => {
+                quiz.currentModule = moduleSlug;
+                quiz.currentQuestion = 0;
+                quiz.answers = [];
+                quiz.showExplanations = false;
+                
+                // Soruları karıştır
+                const module = modulesData[moduleSlug];
+                quiz.shuffledQuestions = quiz.shuffleArray([...module.quiz]);
+                
+                quiz.renderQuestion();
+            },
+            
+            shuffleArray: (array) => {
+                const shuffled = [...array];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                return shuffled;
+            },
+            
+            renderQuestion: () => {
+                const question = quiz.shuffledQuestions[quiz.currentQuestion];
+                const quizContent = document.getElementById('quizContent');
+                
+                const isLastQuestion = quiz.currentQuestion === quiz.shuffledQuestions.length - 1;
+                
+                quizContent.innerHTML = `
+                    <div class="question-card">
+                        <div class="question-number">
+                            Soru ${quiz.currentQuestion + 1} / ${quiz.shuffledQuestions.length}
+                        </div>
+                        <div class="question-text">${question.question}</div>
+                        
+                        <ul class="options-list">
+                            ${question.options.map((option, index) => `
+                                <li class="option-item">
+                                    <button class="option-button" onclick="quiz.selectAnswer(${index})" data-option="${index}">
+                                        ${String.fromCharCode(65 + index)}. ${option}
+                                    </button>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        
+                        <div class="quiz-controls mt-4">
+                            <label class="explanation-toggle">
+                                <input type="checkbox" id="showExplanationToggle" ${quiz.showExplanations ? 'checked' : ''} 
+                                       onchange="quiz.toggleExplanations()">
+                                Açıklamaları göster
+                            </label>
+                            
+                            <div class="quiz-navigation">
+                                ${quiz.currentQuestion > 0 ? 
+                                    '<button class="btn btn-secondary" onclick="quiz.previousQuestion()">← Önceki</button>' : 
+                                    ''
+                                }
+                                <button class="btn btn-primary" onclick="quiz.nextQuestion()" id="nextButton" disabled>
+                                    ${isLastQuestion ? 'Sonucu Göster' : 'Sonraki →'}
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="explanationArea" class="hidden">
+                            <div class="explanation">
+                                <div class="explanation-text">${question.explanation}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Önceki cevabı göster
+                if (quiz.answers[quiz.currentQuestion] !== undefined) {
+                    quiz.showSelectedAnswer(quiz.answers[quiz.currentQuestion]);
+                }
+            },
+            
+            selectAnswer: (optionIndex) => {
+                quiz.answers[quiz.currentQuestion] = optionIndex;
+                quiz.showSelectedAnswer(optionIndex);
+                
+                // Sonraki butonu aktif et
+                document.getElementById('nextButton').disabled = false;
+                
+                // Açıklama gösteriliyorsa göster
+                if (quiz.showExplanations) {
+                    quiz.showExplanation();
+                }
+            },
+            
+            showSelectedAnswer: (selectedIndex) => {
+                const question = quiz.shuffledQuestions[quiz.currentQuestion];
+                
+                document.querySelectorAll('.option-button').forEach((button, index) => {
+                    button.classList.remove('selected', 'correct', 'incorrect');
+                    
+                    if (index === selectedIndex) {
+                        if (quiz.showExplanations) {
+                            button.classList.add(index === question.correct ? 'correct' : 'incorrect');
+                        } else {
+                            button.classList.add('selected');
+                        }
+                    } else if (quiz.showExplanations && index === question.correct) {
+                        button.classList.add('correct');
+                    }
+                });
+            },
+            
+            toggleExplanations: () => {
+                quiz.showExplanations = document.getElementById('showExplanationToggle').checked;
+                
+                if (quiz.answers[quiz.currentQuestion] !== undefined) {
+                    quiz.showSelectedAnswer(quiz.answers[quiz.currentQuestion]);
+                    
+                    if (quiz.showExplanations) {
+                        quiz.showExplanation();
+                    } else {
+                        quiz.hideExplanation();
+                    }
+                }
+            },
+            
+            showExplanation: () => {
+                document.getElementById('explanationArea').classList.remove('hidden');
+            },
+            
+            hideExplanation: () => {
+                document.getElementById('explanationArea').classList.add('hidden');
+            },
+            
+            nextQuestion: () => {
+                if (quiz.currentQuestion < quiz.shuffledQuestions.length - 1) {
+                    quiz.currentQuestion++;
+                    quiz.renderQuestion();
+                } else {
+                    quiz.showResults();
+                }
+            },
+            
+            previousQuestion: () => {
+                if (quiz.currentQuestion > 0) {
+                    quiz.currentQuestion--;
+                    quiz.renderQuestion();
+                }
+            },
+            
+            showResults: () => {
+                const correctAnswers = quiz.answers.reduce((count, answer, index) => {
+                    return count + (answer === quiz.shuffledQuestions[index].correct ? 1 : 0);
+                }, 0);
+                
+                const totalQuestions = quiz.shuffledQuestions.length;
+                const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+                
+                let scoreClass = 'needs-improvement';
+                let message = 'Daha fazla çalışma gerekiyor. Modülü tekrar gözden geçirin.';
+                
+                if (percentage >= 80) {
+                    scoreClass = 'excellent';
+                    message = 'Mükemmel! Konuyu çok iyi kavramışsınız.';
+                } else if (percentage >= 60) {
+                    scoreClass = 'good';
+                    message = 'İyi! Bazı konuları tekrar gözden geçirebilirsiniz.';
+                }
+                
+                // Sonucu kaydet
+                storage.setScore(quiz.currentModule, { correct: correctAnswers, total: totalQuestions });
+                
+                // Modülü tamamlandı olarak işaretle
+                const completedModules = storage.getProgress();
+                if (!completedModules.includes(quiz.currentModule)) {
+                    completedModules.push(quiz.currentModule);
+                    storage.setProgress(completedModules);
+                }
+                
+                // Yanlış cevapları göster
+                const wrongAnswers = quiz.answers.map((answer, index) => {
+                    const question = quiz.shuffledQuestions[index];
+                    if (answer !== question.correct) {
+                        return `
+                            <div class="question-card">
+                                <div class="question-text">${question.question}</div>
+                                <p><strong>Sizin cevabınız:</strong> ${question.options[answer]}</p>
+                                <p><strong>Doğru cevap:</strong> ${question.options[question.correct]}</p>
+                                <div class="explanation">
+                                    <div class="explanation-text">${question.explanation}</div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    return '';
+                }).filter(item => item !== '').join('');
+                
+                const quizContent = document.getElementById('quizContent');
+                quizContent.innerHTML = `
+                    <div class="quiz-results">
+                        <h2>Quiz Tamamlandı!</h2>
+                        <div class="score-display ${scoreClass}">
+                            ${correctAnswers}/${totalQuestions}
+                        </div>
+                        <p class="mb-4">${message}</p>
+                        
+                        ${wrongAnswers ? `
+                            <div class="mt-4">
+                                <h3>Yanlış Cevapladığınız Sorular:</h3>
+                                ${wrongAnswers}
+                            </div>
+                        ` : '<p><strong>Tebrikler! Tüm soruları doğru cevapladınız!</strong></p>'}
+                        
+                        <div class="flex gap-2 justify-center mt-4">
+                            <button class="btn btn-secondary" onclick="router.navigate('#/module/${quiz.currentModule}')">
+                                Modüle Dön
+                            </button>
+                            <button class="btn btn-primary" onclick="quiz.init('${quiz.currentModule}')">
+                                Quizi Tekrarla
+                            </button>
+                            <button class="btn btn-primary" onclick="router.navigate('#/')">
+                                Ana Sayfa
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                // İlerleme çubuğunu güncelle
+                ui.updateProgress();
+                ui.renderModuleList();
+            }
+        };
+
+        // Bölüm: Mobil Menü Yönetimi
+        const mobileMenu = {
+            init: () => {
+                const openSidebar = document.getElementById('openSidebar');
+                const closeSidebar = document.getElementById('closeSidebar');
+                const sidebarOverlay = document.getElementById('sidebarOverlay');
+                const sidebar = document.getElementById('sidebar');
+                
+                openSidebar.addEventListener('click', () => {
+                    sidebar.classList.add('open');
+                    sidebarOverlay.classList.add('active');
+                    closeSidebar.style.display = 'block';
+                });
+                
+                const closeSidebarFn = () => {
+                    sidebar.classList.remove('open');
+                    sidebarOverlay.classList.remove('active');
+                    closeSidebar.style.display = 'none';
+                };
+                
+                closeSidebar.addEventListener('click', closeSidebarFn);
+                sidebarOverlay.addEventListener('click', closeSidebarFn);
+                
+                // Modül linklerine tıklandığında mobilde menüyü kapat
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('module-link') && window.innerWidth < 1024) {
+                        closeSidebarFn();
+                    }
+                });
+            }
+        };
+
+        // Bölüm: Başa Dön Butonu
+        const backToTop = {
+            init: () => {
+                const backToTopBtn = document.getElementById('backToTop');
+                const mainContent = document.querySelector('.main-content');
+                
+                mainContent.addEventListener('scroll', () => {
+                    if (mainContent.scrollTop > 300) {
+                        backToTopBtn.classList.add('visible');
+                    } else {
+                        backToTopBtn.classList.remove('visible');
+                    }
+                });
+                
+                backToTopBtn.addEventListener('click', () => {
+                    mainContent.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        };
+
+        // Bölüm: Uygulama Başlatma
+        const app = {
+            init: () => {
+                // Tema yönetimini başlat
+                themeManager.init();
+                
+                // Router'ı başlat
+                router.init();
+                
+                // Mobil menüyü başlat
+                mobileMenu.init();
+                
+                // Başa dön butonunu başlat
+                backToTop.init();
+                
+                // İlerleme durumunu güncelle
+                ui.updateProgress();
+                
+                // Modül listesini render et
+                ui.renderModuleList();
+                
+                console.log('Siber Güvenlik Eğitimi uygulaması başlatıldı! 🔒');
+            }
+        };
+
+        // Sayfa yüklendiğinde uygulamayı başlat
+        document.addEventListener('DOMContentLoaded', app.init);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97083ddd916551a2',t:'MTc1NTQyMzk1OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
